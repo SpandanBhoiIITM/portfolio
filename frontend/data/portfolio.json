@@ -1,0 +1,1452 @@
+{
+  "meta": {
+    "name": "Spandan Bhoi",
+    "role": "AI Engineer · Machine Learning Developer · Data Scientist · Creative Technologist",
+    "location": "Sambalpur, Odisha, India",
+    "email": "spandanbhoi2004@gmail.com",
+    "github": "https://github.com/SpandanBhoiIITM",
+    "githubUser": "SpandanBhoiIITM",
+    "leetcode": "https://leetcode.com/u/Spandan-Bhoi23/",
+    "linkedin": "",
+    "resume": "assets/Spandan_Bhoi_Resume.pdf",
+    "statement": "I don't just write software. I design intelligent systems — and the human experience around them.",
+    "updated": "2026-11-26"
+  },
+  "about": {
+    "lead": "Trained as an industrial designer at NIT Rourkela, trained in data science at IIT Madras. Spandan works where product thinking meets machine intelligence.",
+    "pillars": [
+      {
+        "id": "human",
+        "title": "Human-centred product thinking",
+        "body": "Industrial Design taught him to start with people: friction, context, ergonomics, accessibility. It shows in UXLens, the Design Research Synthesis Agent and an assistive speech-to-sign patent."
+      },
+      {
+        "id": "math",
+        "title": "Mathematical & statistical thinking",
+        "body": "An IIT Madras Diploma in Data Science covering data modelling, machine learning and applied statistics: hypothesis testing, forecasting and feature engineering."
+      },
+      {
+        "id": "models",
+        "title": "AI model development",
+        "body": "Classifiers, clustering, forecasting, RAG pipelines and multi-agent LangGraph systems, with evaluation built in rather than bolted on."
+      },
+      {
+        "id": "stack",
+        "title": "Full-stack implementation",
+        "body": "FastAPI services, Redis queues, PostgreSQL and MySQL, React front ends and Docker. Models shipped as working products, not notebooks."
+      }
+    ]
+  },
+  "education": [
+    {
+      "school": "National Institute of Technology, Rourkela",
+      "degree": "B.Tech in Industrial Design",
+      "detail": "CGPA 7.86",
+      "period": "Aug 2023 – present"
+    },
+    {
+      "school": "Indian Institute of Technology Madras — BS Programme",
+      "degree": "Diploma in Data Science",
+      "detail": "Data modelling, machine learning, applied statistics",
+      "period": "Completed Sep 2025"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Brainovision Solutions India Pvt. Ltd.",
+      "role": "Data Science Intern",
+      "period": "2026",
+      "mode": "Remote",
+      "product": "DocuSense AI — enterprise document intelligence",
+      "summary": "Built the intelligence layer of an enterprise document platform that classifies invoices and contracts and extracts structured data from them.",
+      "highlights": [
+        "Engineered OCR- and LLM-based document intelligence pipelines for structured and unstructured invoices and contracts.",
+        "Built information-extraction evaluation pipelines reaching a 93.8% F1-score through vector retrieval and prompt optimisation, handling noisy and missing fields.",
+        "Optimised inference pipelines to cut token-processing latency by 35%.",
+        "Integrated validated ML pipelines into FastAPI services for production-oriented inference."
+      ],
+      "metrics": [
+        {
+          "value": 93.8,
+          "suffix": "%",
+          "decimals": 1,
+          "label": "F1-score on information extraction"
+        },
+        {
+          "value": 35,
+          "suffix": "%",
+          "decimals": 0,
+          "label": "lower token-processing latency"
+        }
+      ],
+      "stack": [
+        "OCR",
+        "LLMs",
+        "Vector retrieval",
+        "Prompt optimisation",
+        "FastAPI",
+        "Python"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "triagent",
+      "name": "Triagent",
+      "tagline": "A multi-agent system that triages support tickets — and knows when to hand over to a human.",
+      "year": "2026",
+      "category": "AI agents",
+      "featured": true,
+      "problem": "Support teams spend hours manually triaging tickets, and fully automatic routing is risky for sensitive cases.",
+      "solution": "An ML classifier routes incoming tickets automatically, sends risky ones to a human review queue, and a LangGraph pipeline of retriever, analyst and critic agents produces grounded analysis reports on demand — asynchronously, behind a job queue.",
+      "features": [
+        "ML ticket classification with automatic routing",
+        "Human-in-the-loop review: negative-sentiment tickets and neutral billing tickets stay in a review queue until a human resolves them",
+        "LangGraph pipeline — retriever → analyst → critic — with a retry loop",
+        "Async jobs: /analyze returns a job_id at once; an RQ worker runs the graph; clients poll /jobs/{id}",
+        "Redis cache-aside reads with invalidation on write, queueing and rate limiting",
+        "Persistent ticket and execution state in MySQL; resolved tickets purged after 7 days",
+        "Optional Claude-written reports when an API key is set, template reports otherwise"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "Redis",
+        "RQ",
+        "MySQL",
+        "Docker Compose"
+      ],
+      "pipeline": [
+        [
+          "Ticket intake",
+          "FastAPI"
+        ],
+        [
+          "Classifier",
+          "ML routing"
+        ],
+        [
+          "Review queue",
+          "human-in-the-loop"
+        ],
+        [
+          "Job queue",
+          "Redis · RQ"
+        ],
+        [
+          "Retriever",
+          "agent"
+        ],
+        [
+          "Analyst",
+          "agent"
+        ],
+        [
+          "Critic",
+          "agent"
+        ],
+        [
+          "Report",
+          "MySQL state"
+        ]
+      ],
+      "loops": [
+        [
+          6,
+          5,
+          "retry"
+        ]
+      ],
+      "verified": [
+        "Endpoints documented in the repo: /analyze, /jobs/{id}, /search?q=, /docs",
+        "Retry loop between analyst and critic agents in the LangGraph graph",
+        "Ticket-list cache invalidated on every create / resolve"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/triagent"
+      },
+      "breaks": [
+        2
+      ],
+      "branches": [
+        [
+          0,
+          3,
+          "/analyze"
+        ]
+      ]
+    },
+    {
+      "id": "docusense",
+      "name": "DocuSense AI",
+      "tagline": "Enterprise document intelligence: OCR, LLM extraction, semantic search and a review queue for anything uncertain.",
+      "year": "2026",
+      "category": "Document AI",
+      "featured": true,
+      "problem": "Businesses drown in invoices, contracts and resumes that have to be read, classified and turned into structured data — and a confident wrong guess is worse than no answer.",
+      "solution": "Uploads return immediately while Celery workers run OCR, Gemini classification and extraction, and FAISS indexing. Low-confidence extractions go to a manual review queue instead of silently writing business data.",
+      "features": [
+        "Async pipeline: S3 upload → Celery OCR → classification & extraction → embeddings → review gate",
+        "OCR per file type: Tesseract, PyMuPDF, pdfplumber, python-docx",
+        "Full structured extraction schemas for invoices, resumes and contracts",
+        "Semantic search with AI summaries and relevance scores",
+        "Role-based access (admin, manager, analyst, viewer) with rotating refresh tokens",
+        "XLSX / PDF report export, audit logs, notifications"
+      ],
+      "stack": [
+        "Next.js 15",
+        "TypeScript",
+        "FastAPI",
+        "Celery",
+        "PostgreSQL",
+        "Redis",
+        "FAISS",
+        "AWS S3",
+        "Gemini API",
+        "GitHub Actions"
+      ],
+      "pipeline": [
+        [
+          "Upload",
+          "S3"
+        ],
+        [
+          "OCR worker",
+          "Celery"
+        ],
+        [
+          "Classify",
+          "Gemini"
+        ],
+        [
+          "Extract",
+          "schemas"
+        ],
+        [
+          "Embed",
+          "FAISS"
+        ],
+        [
+          "Confidence gate",
+          "review queue"
+        ],
+        [
+          "Structured data",
+          "PostgreSQL"
+        ]
+      ],
+      "loops": [],
+      "verified": [
+        "Internship results on this platform (from resume): 93.8% F1 extraction evaluation, 35% lower token-processing latency",
+        "Asynchronous by design — scanned PDFs can take 5–30 s, so uploads never block",
+        "Live landing page deployed on Vercel"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/docusense-ai",
+        "demo": "https://docusense-ai-eight.vercel.app"
+      }
+    },
+    {
+      "id": "sellsense",
+      "name": "SellSense AI",
+      "tagline": "Analytics and an AI assistant for small e-commerce sellers — segmentation, forecasting and recommendations in one workspace.",
+      "year": "2026",
+      "category": "ML product",
+      "featured": true,
+      "problem": "Small sellers have sales data but no data team: no segmentation, no forecast, no way to ask questions of their own numbers.",
+      "solution": "A full-stack analytics SaaS where sellers import CSV sales, see a cached dashboard, get ML insights and ask a grounded RAG assistant about their own workspace.",
+      "features": [
+        "K-Means customer segmentation by order count and spend — Occasional, Regular, High Value",
+        "7-day sales forecast from recent daily-sales features (Random Forest)",
+        "Product recommendations with TF-IDF + cosine similarity",
+        "Document upload with a lightweight RAG pipeline (FAISS) and a LangChain/LangGraph assistant",
+        "JWT auth with workspace-level data isolation; CSV import; Redis-cached dashboard analytics",
+        "Deterministic grounded answers when no LLM key is configured"
+      ],
+      "stack": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Redis",
+        "scikit-learn",
+        "FAISS",
+        "LangChain",
+        "LangGraph",
+        "Docker"
+      ],
+      "pipeline": [
+        [
+          "CSV import",
+          "orders & customers"
+        ],
+        [
+          "PostgreSQL",
+          "workspace-isolated"
+        ],
+        [
+          "Features",
+          "daily sales · spend"
+        ],
+        [
+          "ML layer",
+          "K-Means · RF · TF-IDF"
+        ],
+        [
+          "Dashboard",
+          "Redis-cached"
+        ],
+        [
+          "RAG assistant",
+          "LangGraph · FAISS"
+        ]
+      ],
+      "loops": [],
+      "verified": [
+        "API groups: /auth, /products, /customers, /orders, /analytics, /documents, /ai",
+        "Monolithic by design — no microservices to operate",
+        "Swagger docs at /docs"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/SellSenseAI"
+      }
+    },
+    {
+      "id": "uxlens",
+      "name": "UXLens",
+      "tagline": "Privacy-first UX analytics that finds real friction and maps it to Nielsen's heuristics.",
+      "year": "2026",
+      "category": "Design × AI",
+      "featured": true,
+      "problem": "Teams know users struggle but not where or why. Session-replay tools over-collect personal data and leave the diagnosis to you.",
+      "solution": "A Chrome extension captures sanitised interaction events, the backend detects dead clicks, repeated clicks, hesitation and backtracking, maps each to a Nielsen heuristic and scores every session — and an MCP server lets an assistant answer questions about it by voice.",
+      "features": [
+        "Detects dead clicks, repeated clicks, hesitation and backtracking",
+        "Maps each friction signal to Nielsen usability heuristics (H1, H3, H6)",
+        "0–100 UX Health Score per recorded session",
+        "MCP server exposing six tools, e.g. get_ux_problems, get_design_suggestions, get_session_timeline",
+        "“Talk to UXLens” voice panel using the Web Speech API, with optional Gemini",
+        "Privacy by design: no keystrokes, form values, link text or query strings; iframes excluded"
+      ],
+      "stack": [
+        "Chrome MV3",
+        "Node.js",
+        "Express 5",
+        "Prisma",
+        "PostgreSQL",
+        "React 19",
+        "Vite 7",
+        "MCP SDK",
+        "Gemini"
+      ],
+      "pipeline": [
+        [
+          "Chrome extension",
+          "sanitised events"
+        ],
+        [
+          "Express API",
+          "Prisma · PostgreSQL"
+        ],
+        [
+          "Friction detection",
+          "4 signals"
+        ],
+        [
+          "Heuristic mapping",
+          "Nielsen H1/H3/H6"
+        ],
+        [
+          "Health score",
+          "0–100"
+        ],
+        [
+          "MCP server",
+          "6 tools"
+        ],
+        [
+          "Voice assistant",
+          "Web Speech"
+        ]
+      ],
+      "loops": [],
+      "verified": [
+        "Built for the Amazon Developer Hackathon (Alexa+ track)",
+        "Dashboard deployed on Vercel; API and MCP server on Render",
+        "Rule-based answers when no Gemini key is present"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/UXLens",
+        "demo": "https://ux-lens-sooty.vercel.app"
+      }
+    },
+    {
+      "id": "nyayamate",
+      "name": "NyayaMate AI",
+      "tagline": "Everyday legal information for India, in the user's own language — structured, cited carefully, never pretending to be a lawyer.",
+      "year": "2026",
+      "category": "Civic AI",
+      "featured": true,
+      "problem": "Ordinary people facing a deposit dispute, unpaid salary or a bad purchase don't know their options, what evidence to keep or how to write the first letter.",
+      "solution": "A multilingual assistant that turns a plain-language story into a case summary, options, next steps, a draft letter and an evidence checklist — with schema-validated outputs and a citation guard that flags any law not on an allow-list.",
+      "features": [
+        "Multilingual chat: English, Hindi and other Indian languages, detected by script and a romanised-Hindi word list",
+        "Case Builder extracts parties, timeline, dates, amounts, evidence and missing information into an editable form",
+        "Guidance: options, next steps, documents to collect, when to see a lawyer",
+        "Draft letters for deposit refunds, unpaid salary and consumer complaints, clearly marked DRAFT",
+        "Every AI output is JSON-extracted and schema-validated with one automatic retry",
+        "Citation guard marks unlisted sections, case citations or laws as “needs verification”"
+      ],
+      "stack": [
+        "Python",
+        "Streamlit",
+        "OpenAI SDK",
+        "OpenRouter",
+        "JSON storage"
+      ],
+      "pipeline": [
+        [
+          "Plain-language story",
+          "any language"
+        ],
+        [
+          "Language detection",
+          "script + lexicon"
+        ],
+        [
+          "Task prompts",
+          "minimal context"
+        ],
+        [
+          "Schema validation",
+          "1 retry"
+        ],
+        [
+          "Citation guard",
+          "allow-list"
+        ],
+        [
+          "Case · letter · checklist",
+          "editable"
+        ]
+      ],
+      "loops": [
+        [
+          3,
+          2,
+          "retry"
+        ]
+      ],
+      "verified": [
+        "Offline demo engine passes 41 of 45 automatic checks across 4 test scenarios",
+        "Provides general legal information, not legal advice — stated in the product"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/Nyayamate"
+      }
+    },
+    {
+      "id": "frameflow",
+      "name": "FrameFlow AI",
+      "tagline": "Subtitle and dialogue optimisation for vertical microdramas — timing from the script, never invented.",
+      "year": "2026",
+      "category": "Media AI",
+      "featured": true,
+      "problem": "Turning TXT screenplays into readable, correctly timed subtitle cards for short vertical dramas is slow, manual and error-prone.",
+      "solution": "A deterministic parser extracts episodes, timestamps and dialogue; readability checks score every card; an AI optimiser proposes rewrites you can accept, reject or restore. Untimed lines are flagged, never guessed.",
+      "features": [
+        "Batch upload of TXT screenplays in several formats",
+        "Timestamped subtitle extraction — missing timing is flagged and excluded from SRT",
+        "Readability checks: 42 chars/line, 2 lines, 17 CPS, 1–7 s on screen (configurable)",
+        "Quality score per card; subtitle editor and phone-screen timeline preview",
+        "AI dialogue optimiser with validated outputs and Accept / Reject / Restore",
+        "Exports to SRT, CSV, JSON and project ZIP"
+      ],
+      "stack": [
+        "React 18",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "FastAPI",
+        "Pydantic v2",
+        "SQLite",
+        "OpenRouter"
+      ],
+      "pipeline": [
+        [
+          "Screenplays",
+          ".txt batch"
+        ],
+        [
+          "Parser",
+          "episodes · timestamps"
+        ],
+        [
+          "Subtitle split",
+          "cards"
+        ],
+        [
+          "Readability",
+          "CPL · CPS · duration"
+        ],
+        [
+          "AI optimiser",
+          "validated"
+        ],
+        [
+          "Export",
+          "SRT · CSV · JSON"
+        ]
+      ],
+      "loops": [],
+      "verified": [
+        "Saved test run: 60 passed, 1 skipped",
+        "API key stays on the backend; AI outputs validated with Pydantic and guards"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/FrameFlowAI"
+      }
+    },
+    {
+      "id": "research-agent",
+      "name": "Design Research Synthesis Agent",
+      "tagline": "Five agents that turn raw interview notes into pain points, themes and personas — and remember every past study.",
+      "year": "2026",
+      "category": "Design × AI",
+      "featured": true,
+      "problem": "After user interviews, designers spend hours reading transcripts, affinity-mapping and writing personas before any real design thinking starts.",
+      "solution": "A coordinator routes new notes to a three-agent synthesis pipeline and questions to a research librarian that searches past studies in ChromaDB and cites its source.",
+      "features": [
+        "Extractor → Clusterer → Persona builder, sharing state",
+        "Research coordinator routing between synthesis and memory",
+        "Semantic search across past studies with source citations",
+        "Streamlit app with New Synthesis and Research Memory tabs, plus CLI tools",
+        "Input limits and sanitisation; agents treat notes as data, not commands"
+      ],
+      "stack": [
+        "Python",
+        "Google ADK",
+        "Gemini 2.5 Flash",
+        "Gemini Embedding",
+        "ChromaDB",
+        "Streamlit"
+      ],
+      "pipeline": [
+        [
+          "Interview notes",
+          "input"
+        ],
+        [
+          "Coordinator",
+          "routes notes / questions"
+        ],
+        [
+          "Extractor",
+          "pain points"
+        ],
+        [
+          "Clusterer",
+          "themes"
+        ],
+        [
+          "Persona builder",
+          "personas"
+        ],
+        [
+          "Librarian",
+          "ChromaDB RAG"
+        ]
+      ],
+      "loops": [],
+      "verified": [
+        "Five reasoning agents built with Google's Agent Development Kit",
+        "Runs on the free Gemini tier"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/Design-Research-Synthesis-Agent."
+      },
+      "breaks": [
+        4
+      ],
+      "branches": [
+        [
+          1,
+          5,
+          "questions"
+        ]
+      ]
+    },
+    {
+      "id": "hierarchical-ai",
+      "name": "Hierarchical AI",
+      "tagline": "Conversations as trees: branch a thought without polluting the context of every other one.",
+      "year": "2026",
+      "category": "LLM architecture",
+      "featured": true,
+      "diagram": "tree",
+      "problem": "Linear chat forces one line of thought. Every tangent clutters the context window for everything that follows.",
+      "solution": "A memory tree: each branch keeps its own context, inherits from its ancestors up to the root and stays isolated from siblings, with AI-generated summaries for any node.",
+      "features": [
+        "Root thoughts with unlimited child branches",
+        "Context inheritance from direct ancestors up to the root",
+        "Isolated memory between sibling branches",
+        "AI-generated context summaries for any node"
+      ],
+      "stack": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Radix UI",
+        "React Query",
+        "Express",
+        "Drizzle ORM",
+        "SQLite",
+        "OpenRouter",
+        "pnpm workspaces"
+      ],
+      "pipeline": [
+        [
+          "Root",
+          "thought"
+        ],
+        [
+          "Branch A",
+          "inherits root"
+        ],
+        [
+          "Branch B",
+          "isolated"
+        ],
+        [
+          "A.1",
+          "inherits A + root"
+        ],
+        [
+          "A.2",
+          "summary"
+        ],
+        [
+          "B.1",
+          "inherits B + root"
+        ]
+      ],
+      "loops": [],
+      "verified": [
+        "Monorepo with a separate API server and front-end app",
+        "MIT licensed"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/Hierarchical-AI"
+      }
+    },
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy Inventory Planning",
+      "tagline": "Five months of real pharmacy data turned into ABC classes, expiry risk and FEFO reorder rules.",
+      "year": "2025",
+      "category": "Data analytics",
+      "featured": false,
+      "problem": "A standalone pharmacy in Sambalpur restocked by experience and lost money to expiry, with records split between handwritten registers and GST software.",
+      "solution": "Digitised and cleaned April–August 2025 sales, purchase and expiry records, then ran descriptive, diagnostic and prescriptive analysis.",
+      "features": [
+        "ABC classification — about 41% of products are Category A",
+        "Expiry-risk analysis — about 23% of stock at risk",
+        "Stock-age analysis exposing slow rotation of fast-moving OTC items",
+        "Stockout and overstock identification",
+        "FEFO and reorder-level recommendations, plus a digitisation roadmap"
+      ],
+      "stack": [
+        "Excel",
+        "Pivot tables",
+        "Pareto analysis",
+        "FORECAST.LINEAR"
+      ],
+      "pipeline": [
+        [
+          "Registers",
+          "handwritten + GST"
+        ],
+        [
+          "Cleaning",
+          "dedupe · standardise"
+        ],
+        [
+          "ABC",
+          "Pareto"
+        ],
+        [
+          "Expiry risk",
+          "stock age"
+        ],
+        [
+          "FEFO",
+          "reorder levels"
+        ]
+      ],
+      "loops": [],
+      "verified": [
+        "Primary data from a real store, April–August 2025"
+      ],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/SpandanBhoiIITM-Data-Driven-Inventory-Planning"
+      }
+    },
+    {
+      "id": "linguabridge",
+      "name": "LinguaBridge",
+      "tagline": "Real-time English-to-Hindi speech translation, right inside Google Meet.",
+      "year": "2025",
+      "category": "Speech AI",
+      "featured": false,
+      "problem": "Live meetings exclude people who don't follow spoken English.",
+      "solution": "A Chrome extension captures Meet captions, a FastAPI backend translates them and speaks the Hindi translation back.",
+      "features": [
+        "Vosk speech recognition",
+        "MarianMT English→Hindi translation",
+        "Edge-TTS speech synthesis",
+        "FastAPI /translate and /speak endpoints",
+        "Google Meet Chrome extension"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Vosk",
+        "MarianMT",
+        "Edge-TTS",
+        "Chrome extension"
+      ],
+      "pipeline": [
+        [
+          "Meet captions",
+          "extension"
+        ],
+        [
+          "ASR",
+          "Vosk"
+        ],
+        [
+          "Translate",
+          "MarianMT"
+        ],
+        [
+          "Speak",
+          "Edge-TTS"
+        ]
+      ],
+      "loops": [],
+      "verified": [],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/LinguaBridge"
+      }
+    },
+    {
+      "id": "edu-counsel",
+      "name": "EDU-COUNSEL-AI",
+      "tagline": "Stream and subject recommendations for Class 10–12 students, explained in plain language.",
+      "year": "2025",
+      "category": "EdTech AI",
+      "featured": false,
+      "problem": "Students choose Science, Commerce or Arts with little personalised guidance.",
+      "solution": "A FastAPI service that takes a student's interests and dislikes and returns a recommended stream and subjects with a simple explanation.",
+      "features": [
+        "POST /counsel endpoint with Pydantic validation",
+        "Cloud model (Gemini) or fully local model (GPT4All)",
+        "Plain-language explanations",
+        "Dockerfile included"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Gemini API",
+        "GPT4All",
+        "Docker"
+      ],
+      "pipeline": [
+        [
+          "Student input",
+          "likes · dislikes"
+        ],
+        [
+          "FastAPI",
+          "/counsel"
+        ],
+        [
+          "LLM",
+          "Gemini or GPT4All"
+        ],
+        [
+          "Recommendation",
+          "explained"
+        ]
+      ],
+      "loops": [],
+      "verified": [],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/EDU-COUNCEL-AI"
+      }
+    },
+    {
+      "id": "tds-virtual-ta",
+      "name": "TDS Virtual TA",
+      "tagline": "A RAG teaching assistant for IIT Madras' Tools in Data Science course.",
+      "year": "2025",
+      "category": "RAG",
+      "featured": false,
+      "problem": "Course forums repeat the same questions; answers are scattered across material and threads.",
+      "solution": "A FastAPI service with a retrieval-augmented pipeline using Google Gemma to answer course questions.",
+      "features": [
+        "FastAPI service",
+        "RAG pipeline",
+        "Google Gemma model"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "RAG",
+        "Gemma"
+      ],
+      "pipeline": [
+        [
+          "Question",
+          "student"
+        ],
+        [
+          "Retrieve",
+          "course content"
+        ],
+        [
+          "Generate",
+          "Gemma"
+        ],
+        [
+          "Answer",
+          "API"
+        ]
+      ],
+      "loops": [],
+      "verified": [],
+      "links": {
+        "github": "https://github.com/SpandanBhoiIITM/tds-virtual-ta"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "programming",
+      "name": "Programming",
+      "items": [
+        {
+          "name": "Python",
+          "use": "Primary language for ML, data pipelines and backend services.",
+          "applied": "Every featured AI project — agents, APIs, data analysis.",
+          "projects": [
+            "triagent",
+            "sellsense",
+            "nyayamate",
+            "frameflow",
+            "research-agent",
+            "docusense"
+          ]
+        },
+        {
+          "name": "Java",
+          "use": "Object-oriented programming and data structures.",
+          "applied": "Core language from DSA and OOP coursework.",
+          "projects": []
+        },
+        {
+          "name": "SQL",
+          "use": "Querying and modelling relational data.",
+          "applied": "MySQL ticket state in Triagent, PostgreSQL analytics in SellSense.",
+          "projects": [
+            "triagent",
+            "sellsense"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "Machine Learning",
+      "items": [
+        {
+          "name": "Classification",
+          "use": "Predicting categories from features.",
+          "applied": "Ticket categorisation and routing in Triagent.",
+          "projects": [
+            "triagent"
+          ]
+        },
+        {
+          "name": "Regression",
+          "use": "Predicting continuous values.",
+          "applied": "Random Forest regression for SellSense's 7-day sales forecast.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "K-Means",
+          "use": "Unsupervised segmentation.",
+          "applied": "Segmenting customers into Occasional, Regular and High Value.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "Time-series forecasting",
+          "use": "Projecting demand forward.",
+          "applied": "7-day sales forecasting; demand trend analysis for a pharmacy.",
+          "projects": [
+            "sellsense",
+            "pharmacy"
+          ]
+        },
+        {
+          "name": "Recommendation systems",
+          "use": "Ranking relevant items for a user.",
+          "applied": "TF-IDF + cosine product recommendations.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "use": "Gradient-boosted trees for tabular data.",
+          "applied": "Part of his tabular ML toolkit.",
+          "projects": []
+        },
+        {
+          "name": "LightGBM",
+          "use": "Fast gradient boosting at scale.",
+          "applied": "Part of his tabular ML toolkit.",
+          "projects": []
+        }
+      ]
+    },
+    {
+      "id": "genai",
+      "name": "Generative AI",
+      "items": [
+        {
+          "name": "LLMs",
+          "use": "Reasoning, extraction and generation.",
+          "applied": "Extraction at DocuSense, legal guidance in NyayaMate, dialogue rewriting in FrameFlow.",
+          "projects": [
+            "docusense",
+            "nyayamate",
+            "frameflow"
+          ]
+        },
+        {
+          "name": "RAG",
+          "use": "Grounding answers in retrieved sources.",
+          "applied": "SellSense assistant, research memory, the TDS virtual TA — and this portfolio's assistant.",
+          "projects": [
+            "sellsense",
+            "research-agent",
+            "tds-virtual-ta"
+          ]
+        },
+        {
+          "name": "Transformers",
+          "use": "The architecture behind modern language models.",
+          "applied": "MarianMT translation in LinguaBridge; LLM pipelines throughout.",
+          "projects": [
+            "linguabridge"
+          ]
+        },
+        {
+          "name": "Prompt engineering",
+          "use": "Shaping reliable model behaviour.",
+          "applied": "Prompt optimisation behind the 93.8% F1 extraction result; per-task prompts in NyayaMate.",
+          "projects": [
+            "docusense",
+            "nyayamate"
+          ]
+        },
+        {
+          "name": "Structured outputs",
+          "use": "Making LLM output safe for software.",
+          "applied": "Schema validation with retry in NyayaMate; Pydantic-validated AI output in FrameFlow.",
+          "projects": [
+            "nyayamate",
+            "frameflow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "name": "AI Agents",
+      "items": [
+        {
+          "name": "LangGraph",
+          "use": "Stateful multi-agent graphs with loops.",
+          "applied": "Retriever → analyst → critic graph with retries in Triagent; SellSense assistant.",
+          "projects": [
+            "triagent",
+            "sellsense"
+          ]
+        },
+        {
+          "name": "LangChain",
+          "use": "LLM application building blocks.",
+          "applied": "SellSense RAG assistant.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "Google ADK",
+          "use": "Google's Agent Development Kit.",
+          "applied": "Five reasoning agents in the Design Research Synthesis Agent.",
+          "projects": [
+            "research-agent"
+          ]
+        },
+        {
+          "name": "MCP",
+          "use": "Model Context Protocol — tools for AI assistants.",
+          "applied": "UXLens MCP server with six analytics tools.",
+          "projects": [
+            "uxlens"
+          ]
+        },
+        {
+          "name": "Human-in-the-loop",
+          "use": "Keeping people in charge of risky decisions.",
+          "applied": "Review queues in Triagent and DocuSense.",
+          "projects": [
+            "triagent",
+            "docusense"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "Deep Learning & Vision",
+      "items": [
+        {
+          "name": "PyTorch",
+          "use": "Training deep neural networks.",
+          "applied": "Deep-learning model training.",
+          "projects": []
+        },
+        {
+          "name": "TensorFlow Lite",
+          "use": "On-device inference.",
+          "applied": "Speech-to-sign patent device pipeline.",
+          "projects": []
+        },
+        {
+          "name": "MediaPipe",
+          "use": "Real-time hand and pose landmarks.",
+          "applied": "Sign recognition in the speech-to-sign patent device.",
+          "projects": []
+        },
+        {
+          "name": "OpenCV",
+          "use": "Image and video processing.",
+          "applied": "Computer-vision preprocessing.",
+          "projects": []
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Backend Engineering",
+      "items": [
+        {
+          "name": "FastAPI",
+          "use": "Typed, async Python APIs.",
+          "applied": "Backend of Triagent, SellSense, FrameFlow, DocuSense, LinguaBridge — and this site's assistant.",
+          "projects": [
+            "triagent",
+            "sellsense",
+            "frameflow",
+            "docusense",
+            "linguabridge",
+            "edu-counsel"
+          ]
+        },
+        {
+          "name": "REST APIs",
+          "use": "Resource-oriented service design.",
+          "applied": "Auth, products, orders, analytics and AI endpoints in SellSense.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "Redis",
+          "use": "Caching, queues and rate limiting.",
+          "applied": "RQ job queue and cache invalidation in Triagent; dashboard cache in SellSense.",
+          "projects": [
+            "triagent",
+            "sellsense",
+            "docusense"
+          ]
+        },
+        {
+          "name": "Docker",
+          "use": "Reproducible environments.",
+          "applied": "Docker Compose stacks for Triagent and SellSense.",
+          "projects": [
+            "triagent",
+            "sellsense"
+          ]
+        },
+        {
+          "name": "Git",
+          "use": "Version control.",
+          "applied": "Every project, public on GitHub.",
+          "projects": []
+        },
+        {
+          "name": "Linux",
+          "use": "Servers and tooling.",
+          "applied": "Development and deployment environment.",
+          "projects": []
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Databases",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "use": "Relational source of truth.",
+          "applied": "SellSense workspaces, UXLens events, DocuSense documents.",
+          "projects": [
+            "sellsense",
+            "uxlens",
+            "docusense"
+          ]
+        },
+        {
+          "name": "MySQL",
+          "use": "Relational storage.",
+          "applied": "Persistent ticket and execution state in Triagent.",
+          "projects": [
+            "triagent"
+          ]
+        },
+        {
+          "name": "ChromaDB",
+          "use": "Vector database for semantic search.",
+          "applied": "Research memory in the Design Research Synthesis Agent.",
+          "projects": [
+            "research-agent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds",
+      "name": "Data Science",
+      "items": [
+        {
+          "name": "Pandas",
+          "use": "Tabular data wrangling.",
+          "applied": "Feature pipelines and analysis across ML projects.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "NumPy",
+          "use": "Numerical computing.",
+          "applied": "Underpins every model pipeline.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "Scikit-learn",
+          "use": "Classical ML.",
+          "applied": "K-Means, Random Forest and TF-IDF in SellSense.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "Statistical analysis",
+          "use": "Reasoning under uncertainty.",
+          "applied": "Applied statistics in the IIT Madras diploma.",
+          "projects": []
+        },
+        {
+          "name": "Hypothesis testing",
+          "use": "Deciding with evidence.",
+          "applied": "Applied statistics in the IIT Madras diploma.",
+          "projects": []
+        },
+        {
+          "name": "Feature engineering",
+          "use": "Turning raw data into signal.",
+          "applied": "Daily-sales features for forecasting; spend and frequency for segmentation.",
+          "projects": [
+            "sellsense"
+          ]
+        },
+        {
+          "name": "Data visualisation",
+          "use": "Making findings legible.",
+          "applied": "Pharmacy dashboards; SellSense charts.",
+          "projects": [
+            "pharmacy",
+            "sellsense"
+          ]
+        }
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "patent",
+      "kind": "Published patent",
+      "year": "2026",
+      "title": "Speech-to-Sign and Inverse Conversion Device",
+      "body": "A bidirectional assistive communication device that converts speech audio into sign language and sign language back into speech, using computer vision (MediaPipe, TensorFlow Lite) and NLP pipelines.",
+      "tags": [
+        "Assistive technology",
+        "Computer vision",
+        "NLP",
+        "Accessibility"
+      ]
+    },
+    {
+      "id": "isro",
+      "kind": "National finalist",
+      "year": "June 2025",
+      "title": "ISRO Bharatiya Antariksh Hackathon 2025",
+      "body": "Designed an AI-driven astronaut health-monitoring and anomaly-detection system.",
+      "link": "https://drive.google.com/file/d/1ZMTsQ0g2wzxxEnFHR7nQXtIEhfPMsdyC/view",
+      "linkLabel": "Certificate"
+    },
+    {
+      "id": "iitm",
+      "kind": "Diploma",
+      "year": "Sep 2025",
+      "title": "Diploma in Data Science — IIT Madras",
+      "body": "Completed the diploma level of the IIT Madras BS Degree Programme: data modelling, machine learning and applied statistics.",
+      "link": "https://drive.google.com/file/d/1QJYIcVmBkKHAR_N3w4HjusS12ucY_7kn/view?usp=sharing",
+      "linkLabel": "Credential"
+    }
+  ],
+  "lab": [
+    {
+      "kind": "Research",
+      "title": "Speech ⇄ Sign",
+      "body": "The patented assistive device: hand landmarks in, speech out — and speech in, signs out.",
+      "tags": [
+        "MediaPipe",
+        "TFLite",
+        "NLP"
+      ]
+    },
+    {
+      "kind": "Prototype",
+      "title": "LinguaBridge",
+      "body": "Live English→Hindi speech translation inside Google Meet.",
+      "tags": [
+        "Vosk",
+        "MarianMT",
+        "Edge-TTS"
+      ],
+      "link": "https://github.com/SpandanBhoiIITM/LinguaBridge"
+    },
+    {
+      "kind": "Experiment",
+      "title": "Memory trees for LLMs",
+      "body": "What if a conversation could branch like a design sketchbook?",
+      "tags": [
+        "Context engineering"
+      ],
+      "link": "https://github.com/SpandanBhoiIITM/Hierarchical-AI"
+    },
+    {
+      "kind": "Concept",
+      "title": "Astronaut health monitor",
+      "body": "ISRO hackathon concept: anomaly detection over crew vital signs.",
+      "tags": [
+        "Anomaly detection",
+        "Health AI"
+      ]
+    },
+    {
+      "kind": "Design × engineering",
+      "title": "Friction as data",
+      "body": "UXLens treats hesitation and dead clicks as a measurable design signal.",
+      "tags": [
+        "UX research",
+        "Heuristics"
+      ],
+      "link": "https://github.com/SpandanBhoiIITM/UXLens"
+    },
+    {
+      "kind": "Design × engineering",
+      "title": "This portfolio",
+      "body": "Hand-written WebGL sculpture, a skills constellation and a grounded assistant — no UI framework.",
+      "tags": [
+        "WebGL",
+        "RAG",
+        "Motion"
+      ]
+    }
+  ],
+  "assistant": {
+    "suggestions": [
+      "Who is Spandan?",
+      "Explain his strongest AI projects",
+      "What technologies does he use?",
+      "What is Triagent?",
+      "Tell me about his patent",
+      "What makes his background unique?",
+      "How can I contact him?"
+    ],
+    "faqs": [
+      {
+        "id": "who",
+        "keys": [
+          "who",
+          "spandan",
+          "introduce",
+          "yourself",
+          "summary",
+          "himself",
+          "bio"
+        ],
+        "answer": "**Spandan Bhoi** is an AI engineer and data scientist from Odisha, India.\n\n- B.Tech in **Industrial Design** at NIT Rourkela (CGPA 7.86)\n- **Diploma in Data Science** from the IIT Madras BS Programme (Sep 2025)\n- Data Science Intern at **Brainovision Solutions** on DocuSense AI (2026)\n- A **published patent** for a speech-to-sign assistive device and an **ISRO hackathon national finalist**\n\nHe builds multi-agent systems, ML products and FastAPI backends — with a designer's eye for the people using them."
+      },
+      {
+        "id": "strongest",
+        "keys": [
+          "strongest",
+          "best",
+          "top",
+          "projects",
+          "featured",
+          "work",
+          "portfolio",
+          "built"
+        ],
+        "answer": "His strongest AI projects:\n\n1. **Triagent** — LangGraph retriever → analyst → critic agents for support-ticket triage, with human-in-the-loop review, Redis queues and MySQL state.\n2. **DocuSense AI** — OCR + LLM document intelligence with async Celery workers, FAISS search and a confidence-gated review queue.\n3. **SellSense AI** — K-Means segmentation, 7-day forecasting, recommendations and a RAG assistant for e-commerce sellers.\n4. **UXLens** — privacy-first friction detection mapped to Nielsen heuristics, with an MCP server.\n5. **NyayaMate AI** — multilingual Indian legal information with schema-validated outputs and a citation guard.\n\nOpen any of them in the Projects section for architecture and verified details."
+      },
+      {
+        "id": "tech",
+        "keys": [
+          "technologies",
+          "tech",
+          "stack",
+          "skills",
+          "tools",
+          "languages",
+          "use",
+          "frameworks"
+        ],
+        "answer": "**Languages:** Python, Java, SQL\n\n**ML & data:** scikit-learn, NumPy, Pandas, XGBoost, LightGBM, K-Means, forecasting, recommendation systems\n\n**GenAI & agents:** LLMs, RAG, Transformers, LangChain, LangGraph, Google ADK, MCP\n\n**Deep learning & vision:** PyTorch, TensorFlow Lite, MediaPipe, OpenCV\n\n**Backend:** FastAPI, REST APIs, Redis, Docker, Git, Linux\n\n**Databases:** PostgreSQL, MySQL, ChromaDB\n\nThe Skills constellation shows where each one has been applied."
+      },
+      {
+        "id": "triagent",
+        "keys": [
+          "triagent",
+          "ticket",
+          "triage",
+          "support"
+        ],
+        "answer": "**Triagent** is an AI multi-agent system for support-ticket triage.\n\n- An **ML classifier** routes tickets; negative-sentiment and neutral billing tickets go to a **human review queue**\n- `/analyze` returns a `job_id` immediately; an **RQ worker** runs a **LangGraph** graph: retriever → analyst → critic, with a retry loop\n- **Redis** for cache-aside reads, queueing and rate limiting; **MySQL** for ticket and execution state\n- Optional Claude-written reports when an API key is set\n\nStack: Python, FastAPI, LangGraph, Redis, RQ, MySQL, Docker Compose. [GitHub](https://github.com/SpandanBhoiIITM/triagent)"
+      },
+      {
+        "id": "patent",
+        "keys": [
+          "patent",
+          "sign",
+          "speech",
+          "assistive",
+          "deaf",
+          "invention",
+          "device"
+        ],
+        "answer": "Spandan has a **published patent (2026)** for a **Speech-to-Sign and Inverse Conversion Device**.\n\nIt's a bidirectional assistive communication device: it converts **speech audio into sign language**, and **sign language back into speech**, using computer-vision (MediaPipe, TensorFlow Lite) and NLP pipelines. It reflects his Industrial Design training applied to accessibility."
+      },
+      {
+        "id": "unique",
+        "keys": [
+          "unique",
+          "different",
+          "background",
+          "design",
+          "industrial",
+          "why",
+          "stand",
+          "hire"
+        ],
+        "answer": "Most AI engineers come from computer science. Spandan studies **Industrial Design** at NIT Rourkela *and* completed a **Data Science diploma at IIT Madras**.\n\nThat combination shows up in his work: UXLens turns user friction into data, the Design Research Synthesis Agent automates designers' affinity mapping, and his patent is an assistive device. He designs for the people using a system, then builds the models and backend that make it work."
+      },
+      {
+        "id": "contact",
+        "keys": [
+          "contact",
+          "email",
+          "reach",
+          "hire",
+          "connect",
+          "mail",
+          "linkedin",
+          "resume",
+          "cv"
+        ],
+        "answer": "You can reach Spandan at **spandanbhoi2004@gmail.com**.\n\n- GitHub: [github.com/SpandanBhoiIITM](https://github.com/SpandanBhoiIITM)\n- LeetCode: [Spandan-Bhoi23](https://leetcode.com/u/Spandan-Bhoi23/)\n- Resume: use the **Resume** link in the Contact section."
+      },
+      {
+        "id": "experience",
+        "keys": [
+          "experience",
+          "intern",
+          "internship",
+          "brainovision",
+          "job",
+          "worked"
+        ],
+        "answer": "**Data Science Intern — Brainovision Solutions India Pvt. Ltd.** (2026, remote)\n\nOn **DocuSense AI**, an enterprise document-intelligence platform, he:\n\n- engineered OCR- and LLM-based pipelines for invoices and contracts\n- built extraction evaluation pipelines reaching a **93.8% F1-score** via vector retrieval and prompt optimisation\n- cut token-processing latency by **35%**\n- integrated validated ML pipelines into **FastAPI** services"
+      },
+      {
+        "id": "education",
+        "keys": [
+          "education",
+          "degree",
+          "college",
+          "nit",
+          "rourkela",
+          "iit",
+          "madras",
+          "diploma",
+          "cgpa",
+          "study"
+        ],
+        "answer": "- **B.Tech in Industrial Design**, NIT Rourkela — CGPA 7.86 (2023 – present)\n- **Diploma in Data Science**, IIT Madras BS Programme — completed September 2025 (data modelling, machine learning, applied statistics)"
+      },
+      {
+        "id": "isro",
+        "keys": [
+          "isro",
+          "hackathon",
+          "antariksh",
+          "astronaut",
+          "space",
+          "finalist",
+          "achievements",
+          "awards"
+        ],
+        "answer": "**Achievements**\n\n- **Published patent (2026):** Speech-to-Sign and Inverse Conversion Device\n- **ISRO Bharatiya Antariksh Hackathon 2025 — National Finalist:** designed an AI-driven astronaut health-monitoring and anomaly-detection system\n- **IIT Madras Diploma in Data Science** (Sep 2025)"
+      }
+    ]
+  }
+}

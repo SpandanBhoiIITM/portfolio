@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spandan Bhoi — Intelligence in Motion</title>
+<meta name="description" content="Spandan Bhoi — AI engineer, data scientist and creative technologist. Industrial Design at NIT Rourkela, Data Science at IIT Madras. Multi-agent systems, ML products and FastAPI backends.">
+<meta name="author" content="Spandan Bhoi">
+<meta name="theme-color" content="#080A0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spandan Bhoi — Intelligence in Motion">
+<meta property="og:description" content="AI engineer and creative technologist building intelligent systems — from multi-agent pipelines to human-centred products.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spandan Bhoi — Intelligence in Motion">
+<meta name="twitter:description" content="AI engineer and creative technologist building intelligent systems.">
+<meta name="twitter:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Spandan Bhoi","jobTitle":"AI Engineer","alumniOf":[{"@type":"CollegeOrUniversity","name":"National Institute of Technology, Rourkela"},{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Madras"}],"sameAs":["https://github.com/SpandanBhoiIITM","https://leetcode.com/u/Spandan-Bhoi23/"]}</script>
+</head>
+<body class="is-loading">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__inner">
+    <span class="mono intro__label">Spandan / Intelligence in motion</span>
+    <span class="intro__count" id="introCount">000</span>
+  </div>
+  <div class="intro__bar"><span id="introBar"></span></div>
+</div>
+
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-magnetic aria-label="Spandan Bhoi — back to top">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M21 10.5c-1.2-1.4-3-2.1-5-2.1-3 0-5.1 1.6-5.1 3.9 0 5 10.4 2.8 10.4 7.6 0 2.5-2.3 4-5.4 4-2.3 0-4.3-.9-5.6-2.5" fill="none" stroke="#C6FF4D" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>Spandan Bhoi</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <span class="nav__ind" id="navInd" aria-hidden="true"></span>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#neural-lab">Neural Lab</a>
+    <a href="#achievements">Recognition</a>
+    <a href="#lab">Lab</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav__right">
+  <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Play generative soundtrack" data-magnetic>
+    <canvas id="soundViz" width="44" height="20" aria-hidden="true"></canvas><span class="mono" id="soundLabel">Sound</span>
+  </button>
+  <button class="kbd-btn" id="openPalette" type="button" aria-label="Open command palette" data-magnetic>
+    <span class="mono"><span class="kbd-mod">⌘</span>K</span>
+  </button>
+  </div>
+  <div class="toast mono" id="soundToast" role="status" hidden>
+    <span>This site has a live generative soundtrack.</span>
+    <button type="button" id="toastPlay">Play</button><button type="button" id="toastClose" aria-label="Dismiss">✕</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="hero__gl" aria-hidden="true">
+    <canvas id="heroGL"></canvas>
+  </div>
+  <div class="hero__grid-lines" aria-hidden="true"></div>
+  <div class="hero__copy">
+    <p class="mono eyebrow reveal-line"><span class="dot"></span>AI engineer / Data scientist / Creative technologist</p>
+    <h1 class="hero__title" id="heroTitle">
+      <span class="split-line" data-split>Building Intelligence.</span>
+      <span class="split-line split-line--muted" data-split>Designing What's Next.</span>
+    </h1>
+    <p class="hero__lede reveal-line">I turn complex ideas into intelligent systems — from AI agents and predictive models to human-centred digital experiences.</p>
+    <div class="hero__ctas reveal-line">
+      <a class="btn btn--primary" href="#work" data-magnetic><span>Explore my work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--ghost" href="#contact" data-magnetic><span>Let's connect</span></a>
+    </div>
+  </div>
+
+  <aside class="status mono" aria-label="Live system status">
+    <div class="status__row"><span class="pulse"></span><span>System online</span></div>
+    <div class="status__row"><span class="status__k">IST</span><span id="clock">--:--:--</span></div>
+    <div class="status__row"><span class="status__k">KB</span><span id="kbCount">— systems indexed</span></div>
+    <div class="status__row"><span class="status__k">AI</span><span id="aiMode">checking…</span></div>
+  </aside>
+
+  <a class="scrollcue mono" href="#about" aria-label="Scroll to About">
+    <span>Scroll</span><span class="scrollcue__track"><span></span></span>
+  </a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee">
+    <span>Intelligence in motion</span><i>✦</i><span>Industrial design</span><i>✦</i><span>Machine learning</span><i>✦</i><span>Multi-agent systems</span><i>✦</i><span>Human-centred AI</span><i>✦</i>
+    <span>Intelligence in motion</span><i>✦</i><span>Industrial design</span><i>✦</i><span>Machine learning</span><i>✦</i><span>Multi-agent systems</span><i>✦</i><span>Human-centred AI</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about" aria-labelledby="aboutTitle">
+  <div class="about__left">
+    <p class="mono eyebrow" data-reveal>About — the thinking behind the code</p>
+    <h2 class="h2" id="aboutTitle" data-reveal>A designer's eye.<br>An engineer's rigour.</h2>
+    <p class="about__lead" id="aboutLead" data-reveal></p>
+    <blockquote class="about__quote" id="statement" data-reveal></blockquote>
+    <ul class="edu" id="edu" data-reveal></ul>
+  </div>
+  <div class="about__right">
+    <figure class="venn" data-reveal aria-label="Diagram: Spandan works where design, AI and engineering overlap">
+      <svg viewBox="0 0 420 380" role="img" aria-hidden="true">
+        <defs>
+          <radialGradient id="vg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C6FF4D" stop-opacity=".9"/><stop offset="1" stop-color="#C6FF4D" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="venn__rings" fill="none" stroke-width="1.2">
+          <circle class="vr vr1" cx="150" cy="140" r="104"/>
+          <circle class="vr vr2" cx="270" cy="140" r="104"/>
+          <circle class="vr vr3" cx="210" cy="244" r="104"/>
+        </g>
+        <circle cx="210" cy="176" r="34" fill="url(#vg)" class="venn__core"/>
+        <circle cx="210" cy="176" r="4" fill="#C6FF4D"/>
+        <g class="venn__labels mono" font-size="12" fill="#AEB7AA">
+          <text x="92" y="108">DESIGN</text>
+          <text x="282" y="108">AI / ML</text>
+          <text x="166" y="318">ENGINEERING</text>
+        </g>
+      </svg>
+      <figcaption class="mono">Where he works: the overlap</figcaption>
+    </figure>
+    <ol class="pillars" id="pillars"></ol>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="section work" id="work" aria-labelledby="workTitle">
+  <header class="section__head">
+    <p class="mono eyebrow" data-reveal>Selected systems</p>
+    <h2 class="h2" id="workTitle" data-reveal>Things that think,<br>built to be used.</h2>
+    <p class="section__note" data-reveal>Every project below is a public repository. Open one to see the problem, the architecture and what's verified in the code.</p>
+  </header>
+  <div class="projects" id="projects"></div>
+
+  <div class="explorer" id="explorer">
+    <button class="explorer__toggle" id="explorerToggle" type="button" aria-expanded="false" aria-controls="explorerBody">
+      <span class="h3">Project explorer</span>
+      <span class="mono explorer__meta" id="explorerMeta">More case studies + every public repository, live from GitHub</span>
+      <span class="explorer__plus" aria-hidden="true"></span>
+    </button>
+    <div class="explorer__body" id="explorerBody" hidden>
+      <div class="archive" id="archive"></div>
+      <div class="gh">
+        <div class="gh__head">
+          <h3 class="h3">GitHub — all public repositories</h3>
+          <p class="mono gh__src" id="ghSource" role="status">Loading…</p>
+        </div>
+        <div class="gh__controls">
+          <label class="field"><span class="sr-only">Search repositories</span><input id="ghSearch" type="search" placeholder="Search repositories" autocomplete="off"></label>
+          <div class="chips" id="ghLangs" role="group" aria-label="Filter by language"></div>
+          <label class="check"><input type="checkbox" id="ghForks"> <span>Show forks</span></label>
+        </div>
+        <ul class="gh__list" id="ghList" aria-live="polite"></ul>
+        <button class="btn btn--ghost btn--sm" id="ghRetry" type="button" hidden>Retry live fetch</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section experience" id="experience" aria-labelledby="expTitle">
+  <header class="section__head">
+    <p class="mono eyebrow" data-reveal>Experience</p>
+    <h2 class="h2" id="expTitle" data-reveal>Shipping intelligence<br>inside a real product.</h2>
+  </header>
+  <div class="timeline" id="timeline">
+    <span class="timeline__line" aria-hidden="true"><span id="timelineFill"></span></span>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section skills" id="skills" aria-labelledby="skillsTitle">
+  <header class="section__head section__head--row">
+    <div>
+      <p class="mono eyebrow" data-reveal>Capabilities</p>
+      <h2 class="h2" id="skillsTitle" data-reveal>A constellation,<br>not a checklist.</h2>
+    </div>
+    <p class="section__note" data-reveal>Drag to orbit. Select any star to see what it's for, how he's used it and where.</p>
+  </header>
+  <div class="constellation">
+    <div class="constellation__stage" id="constStage">
+      <canvas id="constCanvas" aria-hidden="true"></canvas>
+      <div class="constellation__hint mono" aria-hidden="true">drag · hover · click</div>
+    </div>
+    <aside class="skillcard" id="skillCard" aria-live="polite">
+      <p class="mono eyebrow">Select a skill</p>
+      <h3 class="h3">Eight clusters, one system</h3>
+      <p>Each cluster orbits its own hub; lines show where skills meet inside the same project.</p>
+    </aside>
+  </div>
+  <div class="skillindex" id="skillIndex" aria-label="All skills by group"></div>
+</section>
+
+<!-- ============ NEURAL LAB ============ -->
+<section class="section neural" id="neural-lab" aria-labelledby="nlTitle">
+  <header class="section__head section__head--row">
+    <div>
+      <p class="mono eyebrow" data-reveal>Neural lab — live machine learning</p>
+      <h2 class="h2" id="nlTitle" data-reveal>Don't take my word for it.<br>Train a model.</h2>
+    </div>
+    <p class="section__note" data-reveal>Real algorithms, running in your browser right now: backpropagation with Adam, k-means++ with the elbow method, and TF-IDF embeddings projected with kernel PCA. No libraries, no server.</p>
+  </header>
+  <div class="nl" id="neuralLab">
+    <div class="nl__tabs" role="tablist" aria-label="Machine learning experiments">
+      <button role="tab" type="button" data-tab="nn" aria-selected="true" id="tab-nn" aria-controls="panel-nn"><span class="mono">01</span>Neural network<small>MLP · backprop · Adam</small></button>
+      <button role="tab" type="button" data-tab="km" aria-selected="false" tabindex="-1" id="tab-km" aria-controls="panel-km"><span class="mono">02</span>K-Means clustering<small>k-means++ · Lloyd · elbow</small></button>
+      <button role="tab" type="button" data-tab="sm" aria-selected="false" tabindex="-1" id="tab-sm" aria-controls="panel-sm"><span class="mono">03</span>Semantic project map<small>TF-IDF · kernel PCA · cosine</small></button>
+    </div>
+    <div class="nl__panel" role="tabpanel" data-panel="nn" id="panel-nn" aria-labelledby="tab-nn"></div>
+    <div class="nl__panel" role="tabpanel" data-panel="km" id="panel-km" aria-labelledby="tab-km" hidden></div>
+    <div class="nl__panel" role="tabpanel" data-panel="sm" id="panel-sm" aria-labelledby="tab-sm" hidden></div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section class="section achievements" id="achievements" aria-labelledby="achTitle">
+  <header class="section__head">
+    <p class="mono eyebrow" data-reveal>Recognition</p>
+    <h2 class="h2" id="achTitle" data-reveal>Proof, on the record.</h2>
+  </header>
+  <div class="ach" id="ach"></div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="section lab" id="lab" aria-labelledby="labTitle">
+  <header class="section__head section__head--row">
+    <div>
+      <p class="mono eyebrow" data-reveal>The lab</p>
+      <h2 class="h2" id="labTitle" data-reveal>Experiments, prototypes<br>and open questions.</h2>
+    </div>
+    <div class="lab__nav">
+      <button class="iconbtn" id="labPrev" type="button" aria-label="Previous experiment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="iconbtn" id="labNext" type="button" aria-label="Next experiment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </header>
+  <div class="lab__track" id="labTrack" tabindex="0" aria-label="Lab experiments, scroll horizontally"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" aria-labelledby="contactTitle">
+  <div class="contact__glow" aria-hidden="true"></div>
+  <p class="mono eyebrow" data-reveal>Contact</p>
+  <h2 class="contact__title" id="contactTitle">
+    <span class="split-line" data-split data-split-scroll>Have an interesting problem?</span>
+    <span class="split-line split-line--accent" data-split data-split-scroll>Let's build something intelligent.</span>
+  </h2>
+  <div class="contact__grid" data-reveal>
+    <div class="contact__mail">
+      <span class="mono">Email</span>
+      <a id="mailLink" class="contact__email" href="#" data-magnetic></a>
+      <button class="btn btn--ghost btn--sm" id="copyEmail" type="button">Copy address</button>
+      <span class="mono copy-note" id="copyNote" role="status"></span>
+    </div>
+    <ul class="contact__links" id="contactLinks"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <span class="mono">© <span id="year"></span> Spandan Bhoi</span>
+  <span class="mono">Hand-built WebGL · no UI framework</span>
+  <button class="mono footer__k" type="button" data-open-palette>Press <kbd>Ctrl</kbd> + <kbd>K</kbd></button>
+</footer>
+
+<!-- ============ PROJECT PANEL ============ -->
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+  <div class="panel__scrim" data-close></div>
+  <article class="panel__sheet" id="panelSheet" tabindex="-1">
+    <button class="iconbtn panel__close" type="button" data-close aria-label="Close project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="panelBody"></div>
+  </article>
+</div>
+
+<!-- ============ COMMAND PALETTE ============ -->
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="palette__scrim" data-close></div>
+  <div class="palette__box">
+    <div class="palette__input">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="paletteInput" type="text" placeholder="Type a command or ask a question…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette__list" id="paletteList" role="listbox"></ul>
+  </div>
+</div>
+
+<!-- ============ ASSISTANT ============ -->
+<button class="orb" id="orb" type="button" aria-label="Ask Spandan AI" aria-controls="assistant" aria-expanded="false">
+  <span class="orb__core"></span><span class="orb__ring"></span><span class="orb__label mono">Ask AI</span>
+</button>
+<section class="assistant" id="assistant" aria-label="Spandan AI assistant" hidden>
+  <header class="assistant__head">
+    <div>
+      <h2 class="assistant__title">Spandan AI</h2>
+      <p class="mono assistant__mode" id="assistantMode">Grounded in this portfolio</p>
+    </div>
+    <div class="assistant__actions">
+      <button class="iconbtn iconbtn--sm" id="assistantClear" type="button" aria-label="Clear conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      <button class="iconbtn iconbtn--sm" id="assistantClose" type="button" aria-label="Close assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </header>
+  <div class="assistant__log" id="assistantLog" role="log" aria-live="polite"></div>
+  <div class="assistant__chips" id="assistantChips"></div>
+  <form class="assistant__form" id="assistantForm">
+    <label class="sr-only" for="assistantInput">Ask about Spandan</label>
+    <input id="assistantInput" type="text" maxlength="500" placeholder="Ask about projects, skills, the patent…" autocomplete="off">
+    <button class="iconbtn iconbtn--accent" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</section>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__dot" id="cursorDot"></span><span class="cursor__ring" id="cursorRing"><span class="cursor__text" id="cursorText"></span></span></div>
+
+<noscript><p class="noscript">This portfolio is interactive and needs JavaScript. Projects: <a href="https://github.com/SpandanBhoiIITM">github.com/SpandanBhoiIITM</a> · Email: spandanbhoi2004@gmail.com</p></noscript>
+
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
