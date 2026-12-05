@@ -152,3 +152,5 @@ The GitHub explorer only ever shows numbers returned by the GitHub API.
 * `prefers-reduced-motion` removes the intro, smooth scroll, cursor and parallax, and slows the 3D scene.
 * WebGL scenes pause off-screen and in background tabs, with a Canvas 2D fallback where WebGL isn't available.
 * Tested at 1440, 820 and 390 px wide with no horizontal overflow.
+
+  
